@@ -87,32 +87,32 @@
 
         layer0 {
             label = "0";
-            bindings = <
-&kp ESCAPE  &kp Q  &kp W  &kp E         &kp R           &kp T          &kp Y      &kp U  &kp I          &kp O    &kp P          &kp BACKSPACE
-&kp LSHFT  &hml LCTRL A  &hml LALT S  &hml LGUI D  &hsl LSHFT F  &kp G  &kp H  &hsr RSHFT J  &hmr RGUI K  &hmr RALT L  &hmr RCTRL SEMICOLON  &kp SQT
-&kp LCTRL   &kp Z  &kp X  &kp C         &kp V           &kp B          &kp N      &kp M  &kp COMMA      &kp DOT  &kp FSLH       &kp DELETE
-                          &kp LEFT_ALT  &lt 3 LEFT_GUI  &lt 1 SPACE    &kp ENTER  &mo 2  &kp RIGHT_WIN
-            >;
+bindings = <
+    &caps_word   &kp Q         &kp W        &kp E        &kp R         &kp T     &kp Y  &kp U         &kp I        &kp O        &kp P                &kp BACKSLASH
+    &kp ESC      &hml LCTRL A  &hml LALT S  &hml LGUI D  &hsl LSHFT F  &kp G     &kp H  &hsr RSHFT J  &hmr RGUI K  &hmr RALT L  &hmr RCTRL SEMICOLON &kp SQT
+    &kp LG(BSLH) &kp Z         &kp X        &kp C        &kp V         &kp B     &kp N  &kp M         &kp COMMA    &kp DOT      &kp FSLH             &kp TILDE
+                               &kp BSPC     &lt 1 RET    &kp TAB                 &mo 3  &lt 2 SPACE   &kp DEL
+>;
         };
 
         layer1 {
             label = "1";
             bindings = <
-&kp BACKSLASH  &kp N1  &kp N2  &kp N3        &kp N4        &kp N5       &kp N6   &kp N7         &kp N8         &kp N9            &kp N0             &kp BSPC
-&kp LSHFT      &kp A   &none   &none         &none         &none        &none    &none          &none          &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &kp PIPE
-&kp LCTRL      &none   &none   &none         &none         &none        &none    &none          &kp COMMA      &kp PERIOD        &kp MINUS          &kp EQUAL
-                               &kp LEFT_ALT  &kp LEFT_GUI  &kp SPACE    &kp RET  &kp RIGHT_ALT  &kp RIGHT_GUI
-            >;
+    &kp GRAVE    &kp EXCL   &kp AT    &kp HASH  &kp DLLR  &kp PRCNT    &kp N7   &kp N8  &kp N9  &kp MINUS  &kp FSLH  &kp F12
+    &kp ESC      &kp CARET  &kp AMPS  &kp ASTR  &kp LPAR  &kp RPAR     &kp N4   &kp N5  &kp N6  &kp PLUS   &kp ASTR  &kp BSPC
+    &kp LG(BSLH) &kp Z      &kp LBKT  &kp RBKT  &kp LBRC  &kp RBRC     &kp N1   &kp N2  &kp N3  &kp DOT    &kp EQUAL &kp RET
+                            &trans    &trans    &trans                 &trans   &kp N0  &trans
+>;
         };
 
         layer2 {
             label = "2";
-            bindings = <
-&kp TAB    &kp EXCLAMATION  &kp AT_SIGN  &kp HASH      &kp DOLLAR  &kp PERCENT    &kp CARET  &kp AMPERSAND      &kp ASTERISK      &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp BSPC
-&kp LCTRL  &none            &none        &none         &none       &none          &kp MINUS  &kp EQUAL          &kp LEFT_BRACKET  &kp RIGHT_BRACKET     &kp BACKSLASH          &kp GRAVE
-&kp LSHFT  &none            &none        &none         &none       &none          &kp UNDER  &kp PLUS           &kp LBRC          &kp RBRC              &kp PIPE               &kp TILDE
-                                         &kp LEFT_GUI  &kp LSHFT   &kp SPACE      &kp ENTER  &kp RIGHT_COMMAND  &kp RIGHT_GUI
-            >;
+bindings = <
+    &kp F1  &kp F2  &kp F3  &kp F4  &kp F5  &kp F6    &kp F7    &kp F8     &kp F9     &kp F10   &kp F11  &kp F12
+    &trans  &trans  &trans  &trans  &trans  &trans    &kp HOME  &kp PG_DN  &kp PG_UP  &kp END   &kp UP   &trans
+    &trans  &trans  &trans  &trans  &trans  &trans    &trans    &trans     &trans     &kp LEFT  &kp DOWN &kp RIGHT
+                    &trans  &trans  &trans           &trans    &trans     &trans
+>;
         };
 
         layer3 {
