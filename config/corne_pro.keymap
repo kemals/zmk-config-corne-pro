@@ -25,13 +25,23 @@
     combos { compatible = "zmk,combos"; };
 
     behaviors {
+
+        lt_enter: layer_tap_enter {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            display-name = "Enter / Symbols";
+            flavor = "hold-preferred";
+            tapping-term-ms = <160>;
+            bindings = <&mo>, <&kp>;
+        };
+         
         hml: home_row_mod_left {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
-flavor = "balanced";
-tapping-term-ms = <180>;
-quick-tap-ms = <175>;
-require-prior-idle-ms = <175>;
+            flavor = "balanced";
+            tapping-term-ms = <180>;
+            quick-tap-ms = <175>;
+            require-prior-idle-ms = <175>;
             bindings = <&kp>, <&kp>;
             hold-trigger-key-positions =
                 <6 7 8 9 10 11
@@ -44,10 +54,10 @@ require-prior-idle-ms = <175>;
         hmr: home_row_mod_right {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
-flavor = "balanced";
-tapping-term-ms = <180>;
-quick-tap-ms = <175>;
-require-prior-idle-ms = <175>;
+            flavor = "balanced";
+            tapping-term-ms = <180>;
+            quick-tap-ms = <175>;
+            require-prior-idle-ms = <175>;
             bindings = <&kp>, <&kp>;
             hold-trigger-key-positions =
                 <0 1 2 3 4 5
@@ -60,10 +70,10 @@ require-prior-idle-ms = <175>;
         hsl: home_row_shift_left {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
-flavor = "balanced";
-tapping-term-ms = <140>;
-quick-tap-ms = <175>;
-require-prior-idle-ms = <125>;
+            flavor = "balanced";
+            tapping-term-ms = <140>;
+            quick-tap-ms = <175>;
+            require-prior-idle-ms = <125>;
             bindings = <&kp>, <&kp>;
             hold-trigger-key-positions =
                 <6 7 8 9 10 11
@@ -76,10 +86,10 @@ require-prior-idle-ms = <125>;
         hsr: home_row_shift_right {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
-flavor = "balanced";
-tapping-term-ms = <140>;
-quick-tap-ms = <175>;
-require-prior-idle-ms = <125>;
+            flavor = "balanced";
+            tapping-term-ms = <140>;
+            quick-tap-ms = <175>;
+            require-prior-idle-ms = <125>;
             bindings = <&kp>, <&kp>;
             hold-trigger-key-positions =
                 <0 1 2 3 4 5
@@ -95,40 +105,40 @@ require-prior-idle-ms = <125>;
 
         layer0 {
             label = "0";
-bindings = <
-    &caps_word   &kp Q         &kp W        &kp E        &kp R         &kp T     &kp Y  &kp U         &kp I        &kp O        &kp P                &kp BACKSLASH
-    &kp ESC      &hml LCTRL A  &hml LALT S  &hml LGUI D  &hsl LSHFT F  &kp G     &kp H  &hsr RSHFT J  &hmr RGUI K  &hmr RALT L  &hmr RCTRL SEMICOLON &kp SQT
-    &kp LG(BSLH) &kp Z         &kp X        &kp C        &kp V         &kp B     &kp N  &kp M         &kp COMMA    &kp DOT      &kp FSLH             &kp TILDE
-                               &kp BSPC     &lt 1 RET    &kp TAB                 &mo 3  &lt 2 SPACE   &kp DEL
->;
+            bindings = <
+                &caps_word   &kp Q         &kp W        &kp E        &kp R         &kp T     &kp Y  &kp U         &kp I        &kp O        &kp P                &kp BACKSLASH
+                &kp ESC      &hml LCTRL A  &hml LALT S  &hml LGUI D  &hsl LSHFT F  &kp G     &kp H  &hsr RSHFT J  &hmr RGUI K  &hmr RALT L  &hmr RCTRL SEMICOLON &kp SQT
+                &kp LG(BSLH) &kp Z         &kp X        &kp C        &kp V         &kp B     &kp N  &kp M         &kp COMMA    &kp DOT      &kp FSLH             &kp TILDE
+                               &kp BSPC     &lt_enter 1 RET    &kp TAB                 &mo 3  &lt 2 SPACE   &kp DEL
+            >;
         };
 
         layer1 {
             label = "1";
             bindings = <
-    &kp GRAVE    &kp EXCL   &kp AT    &kp HASH  &kp DLLR  &kp PRCNT    &kp N7   &kp N8  &kp N9  &kp MINUS  &kp FSLH  &kp F12
-    &kp ESC      &kp CARET  &kp AMPS  &kp ASTERISK  &kp LPAR  &kp RPAR     &kp N4   &kp N5  &kp N6  &kp PLUS   &kp ASTERISK  &kp BSPC
-    &kp LG(BSLH) &kp Z      &kp LBKT  &kp RBKT  &kp LBRC  &kp RBRC     &kp N1   &kp N2  &kp N3  &kp DOT    &kp EQUAL &kp RET
+                &kp GRAVE    &kp EXCL   &kp AT    &kp HASH  &kp DLLR  &kp PRCNT    &kp N7   &kp N8  &kp N9  &kp MINUS  &kp FSLH  &kp F12
+                &kp ESC      &kp CARET  &kp AMPS  &kp ASTERISK  &kp LPAR  &kp RPAR     &kp N4   &kp N5  &kp N6  &kp PLUS   &kp ASTERISK  &kp BSPC
+                &kp LG(BSLH) &kp Z      &kp LBKT  &kp RBKT  &kp LBRC  &kp RBRC     &kp N1   &kp N2  &kp N3  &kp DOT    &kp EQUAL &kp RET
                             &trans    &trans    &trans                 &trans   &kp N0  &trans
->;
+            >;
         };
 
         layer2 {
             label = "2";
-bindings = <
-    &kp F1  &kp F2  &kp F3  &kp F4  &kp F5  &kp F6    &kp F7    &kp F8     &kp F9     &kp F10   &kp F11  &kp F12
-    &trans  &trans  &trans  &trans  &trans  &trans    &kp HOME  &kp PG_DN  &kp PG_UP  &kp END   &kp UP   &trans
-    &trans  &trans  &trans  &trans  &trans  &trans    &trans    &trans     &trans     &kp LEFT  &kp DOWN &kp RIGHT
-                    &trans  &trans  &trans           &trans    &trans     &trans
->;
+            bindings = <
+                &kp F1  &kp F2  &kp F3  &kp F4  &kp F5  &kp F6    &kp F7    &kp F8     &kp F9     &kp F10   &kp F11  &kp F12
+                &trans  &trans  &trans  &trans  &trans  &trans    &kp HOME  &kp PG_DN  &kp PG_UP  &kp END   &kp UP   &trans
+                &trans  &trans  &trans  &trans  &trans  &trans    &trans    &trans     &trans     &kp LEFT  &kp DOWN &kp RIGHT
+                        &trans  &trans  &trans           &trans    &trans     &trans
+            >;
         };
 
         layer3 {
             label = "3";
             bindings = <
-&sys_reset  &none         &none         &none         &none         &none             &kp KP_NUMBER_7  &kp KP_NUMBER_8  &kp KP_NUMBER_9  &none     &none     &none
-&kp LSHFT   &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4      &kp KP_NUMBER_4  &kp KP_NUMBER_5  &kp KP_NUMBER_6  &none     &kp UP    &none
-&kp LCTRL   &bt BT_CLR    &none         &none         &none         &bt BT_CLR_ALL    &kp KP_N1        &kp KP_NUMBER_2  &kp KP_NUMBER_3  &kp LEFT  &kp DOWN  &kp RIGHT
+                &sys_reset  &none         &none         &none         &none         &none             &kp KP_NUMBER_7  &kp KP_NUMBER_8  &kp KP_NUMBER_9  &none     &none     &none
+                &kp LSHFT   &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4      &kp KP_NUMBER_4  &kp KP_NUMBER_5  &kp KP_NUMBER_6  &none     &kp UP    &none
+                &kp LCTRL   &bt BT_CLR    &none         &none         &none         &bt BT_CLR_ALL    &kp KP_N1        &kp KP_NUMBER_2  &kp KP_NUMBER_3  &kp LEFT  &kp DOWN  &kp RIGHT
                                         &kp LEFT_ALT  &kp LEFT_GUI  &kp SPACE         &kp N0           &kp N0           &kp KP_DOT
             >;
         };
