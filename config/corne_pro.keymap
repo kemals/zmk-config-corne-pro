@@ -111,10 +111,11 @@
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             display-name = "Left Command HRM";
-            flavor = "hold-preferred";
-            tapping-term-ms = <200>;
+            flavor = "balanced";
+            tapping-term-ms = <280>;
             quick-tap-ms = <175>;
-            require-prior-idle-ms = <180>;
+            require-prior-idle-ms = <125>;
+            hold-trigger-on-release;
             bindings = <&kp>, <&kp>;
             hold-trigger-key-positions =
                 <6 7 8 9 10 11
@@ -127,10 +128,11 @@
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             display-name = "Right Command HRM";
-            flavor = "hold-preferred";
-            tapping-term-ms = <200>;
+            flavor = "balanced";
+            tapping-term-ms = <280>;
             quick-tap-ms = <175>;
-            require-prior-idle-ms = <180>;
+            require-prior-idle-ms = <125>;
+            hold-trigger-on-release;
             bindings = <&kp>, <&kp>;
             hold-trigger-key-positions =
                 <0 1 2 3 4 5
